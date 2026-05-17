@@ -1,97 +1,221 @@
-# Crawk — AI-Powered Recruiting Data Processor
+# Crawk — Unstructured Recruiting Text → Structured JSON
 
-**Live:** [crawl.vercel.app](https://crawl.vercel.app)
+<div align="center">
 
----
+[![Live Demo](https://img.shields.io/badge/Live-Demo-00C853?style=for-the-badge&logo=vercel&logoColor=white)](https://crawl.vercel.app)
+![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![AI](https://img.shields.io/badge/Model-Gemini%202.5%20Flash-FF6F00?style=for-the-badge&logo=google-gemini&logoColor=white)
 
-## Overview
+**Paste messy text. Get structured records instantly.**
 
-Crawk transforms unstructured recruiting text into clean, structured data. Paste in raw interview transcripts, messy job descriptions, candidate responses, or internal feedback — Crawk sends them through Google Gemini AI and returns strictly typed, queryable JSON that you can immediately export to CSV.
+[🚀 Open Live App](https://crawl.vercel.app) • [⚡ Quick Start](#-quick-start) • [🧠 Processing-modes](#-processing-modes) • [🛠️ Pipeline-cli](#️-pipeline-cli)
 
-It is built for speed and clarity: no unnecessary UI chrome, just rapid data extraction and a focused dashboard.
-
----
-
-## Screenshot
-
-![Crawk Dashboard](./public/crawk-screenshot.png)
+</div>
 
 ---
 
-## Tech Stack
+## ✨ Why Crawk?
 
-| Layer | Technology |
+Crawk converts unstructured recruiting content into clean, queryable, exportable records.
+
+Use it for:
+- interview notes
+- raw job descriptions
+- candidate responses
+- internal hiring/team feedback
+
+You get:
+- strict JSON extraction
+- session-level analytics dashboards
+- CSV export
+- browser UI + file-based CLI pipeline
+
+---
+
+## 🖼️ Visual Preview
+
+<p align="center">
+  <img src="./src/assets/hero.png" alt="Crawk interface preview" width="900" />
+</p>
+
+---
+
+## 🔴 Live Experience
+
+- **Live app:** https://crawl.vercel.app
+- **No local setup needed to try it**
+
+> Tip: Start with one of the built-in example chips in the Analyze tab to see immediate output.
+
+---
+
+## 🧠 Processing Modes
+
+| Mode | What it extracts |
 |---|---|
-| Runtime | Node.js v18+ |
-| Framework | React 19 + Vite |
-| AI Model | Google Gemini (`gemini-2.5-flash-001`) |
-| Styling | Vanilla CSS (brutalist design system) |
-| Session State | Custom in-memory session store |
-| Data Export | CSV compiler (`src/utils/export.js`) |
+| **Interview Notes** | Recommendation tier, confidence, dimension scores, strengths/concerns, summary reasoning |
+| **Job Description** | Job metadata, seniority, remote policy, skills, responsibilities, compensation fields |
+| **Candidate Response** | Response quality, experience level, claimed skills, flags, follow-up questions |
+| **Internal Feedback** | Sentiment, urgency, category, key points, action items, risks/positive signals |
 
 ---
 
-## Processing Modes
+## 🏗️ Architecture (at a glance)
 
-| Mode | Description |
-|---|---|
-| **Interview Notes** | Extracts structured candidate scorecards and dimensional metrics from conversational transcripts. |
-| **Job Descriptions** | Parses seniority level, remote policy, and required hard skills from raw job postings. |
-| **Candidate Responses** | Evaluates response quality and infers applicant experience level. |
-| **Internal Feedback** | Aggregates sentiment and urgency signals from recruiter or hiring-manager notes. |
+```mermaid
+flowchart LR
+  A[Raw text input] --> B[UI Analyze tab or CLI pipeline]
+  B --> C[Gemini 2.5 Flash extraction]
+  C --> D[Validated structured JSON records]
+  D --> E[Dashboard charts + session insights]
+  D --> F[CSV/JSON export]
+```
 
 ---
 
-## Getting Started
+## ⚡ Quick Start
 
-### 1. Clone the repository
+### 1) Clone + install
 
 ```bash
 git clone <repository_url>
 cd crawk
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
 ```
 
-### 3. Configure environment variables
+### 2) Configure environment
 
-Copy `.env.example` to `.env` and add your Gemini API key:
+Create a `.env` file in the project root:
 
 ```env
-VITE_GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-### 4. Start the development server
+### 3) Run locally
 
 ```bash
 npm run dev
 ```
 
-### 5. Build for production
+Open the local URL shown by Vite (usually `http://localhost:5173`).
+
+---
+
+## 🛠️ Pipeline CLI
+
+Crawk also ships with a file-based pipeline for batch processing.
+
+### Run pipeline
 
 ```bash
-npm run build
+npm run pipeline
+```
+
+### Run without API calls (mock mode)
+
+```bash
+npm run pipeline:mock
+```
+
+### Process one file
+
+```bash
+node pipeline/run.mjs --file pipeline/inbox/your_file.txt
+```
+
+### Optional type override
+
+```bash
+node pipeline/run.mjs --file pipeline/inbox/your_file.txt --type job_description
 ```
 
 ---
 
-## Available Scripts
+## 📁 Input & Output Conventions
 
-| Script | Description |
-|---|---|
-| `npm run dev` | Start Vite development server |
-| `npm run build` | Production build |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
-| `npm run pipeline` | Run the processing pipeline |
-| `npm run pipeline:mock` | Run the pipeline with mock data |
+### Input naming (auto-detection)
+
+- `jd_*.txt` → `job_description`
+- `candidate_*.txt` → `candidate_response`
+- `feedback_*.txt` → `internal_feedback`
+- `interview_*.txt` (or default) → `interview_notes`
+
+### Output files (`pipeline/output/`)
+
+- `results_latest.json` (all records)
+- `results_<timestamp>.json`
+- type-specific CSV exports, e.g.:
+  - `interview_notes_latest.csv`
+  - `job_descriptions_latest.csv`
+  - `candidate_responses_latest.csv`
+  - `internal_feedback_latest.csv`
 
 ---
 
-## Design Philosophy
+## 📜 Scripts
 
-Crawk's UI is intentionally minimal and functional. Typography uses a monospace font for data output and a bold sans-serif for headers. Interactions are immediate — no transitions or animations — to keep the focus on data throughput. High-contrast black borders and hard drop shadows create clear visual boundaries without decorative overhead.
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Start local dev server |
+| `npm run build` | Create production build |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run pipeline` | Run real extraction pipeline |
+| `npm run pipeline:mock` | Run mock extraction pipeline |
+
+---
+
+## 🔐 Environment Variables
+
+| Variable | Required | Used by |
+|---|---|---|
+| `VITE_GEMINI_API_KEY` | Yes (for real extraction) | UI + pipeline |
+| `VITE_ANTHROPIC_API_KEY` | No | Legacy/fallback read in pipeline script |
+
+---
+
+## 🧪 Troubleshooting
+
+<details>
+<summary><strong>"GEMINI API Key is missing"</strong></summary>
+
+Add `VITE_GEMINI_API_KEY` to your `.env` and restart the dev server.
+
+</details>
+
+<details>
+<summary><strong>Pipeline runs but outputs mock-style records</strong></summary>
+
+You likely ran with `--mock` (or `npm run pipeline:mock`). Use `npm run pipeline` for real model extraction.
+
+</details>
+
+<details>
+<summary><strong>Build works but lint fails</strong></summary>
+
+There are existing lint issues in source files unrelated to README/docs changes.
+
+</details>
+
+---
+
+## 🧭 Product Philosophy
+
+Crawk is intentionally direct: minimal UI friction, fast extraction loops, and analytics that are easy to act on during active hiring cycles.
+
+---
+
+## 🤝 Contributing
+
+PRs are welcome. Focus on:
+- extraction quality
+- better analytics views
+- improved batch workflows
+- UI/UX clarity
+
+---
+
+## ⭐ If this helps you
+
+Give the repo a star and share it with teams that work with messy recruiting text.
