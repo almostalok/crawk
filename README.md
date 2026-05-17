@@ -9,7 +9,7 @@
 
 **Paste messy text. Get structured records instantly.**
 
-[🚀 Open Live App](https://crawl.vercel.app) • [⚡ Quick Start](#-quick-start) • [🧠 Processing-modes](#-processing-modes) • [🛠️ Pipeline-cli](#️-pipeline-cli)
+[🚀 Open Live App](https://crawl.vercel.app) • [⚡ Quick Start](#quick-start) • [🧠 Processing Modes](#processing-modes) • [🛠️ Pipeline CLI](#pipeline-cli)
 
 </div>
 
@@ -50,6 +50,7 @@ You get:
 
 ---
 
+<a id="processing-modes"></a>
 ## 🧠 Processing Modes
 
 | Mode | What it extracts |
@@ -74,6 +75,7 @@ flowchart LR
 
 ---
 
+<a id="quick-start"></a>
 ## ⚡ Quick Start
 
 ### 1) Clone + install
@@ -102,6 +104,7 @@ Open the local URL shown by Vite (usually `http://localhost:5173`).
 
 ---
 
+<a id="pipeline-cli"></a>
 ## 🛠️ Pipeline CLI
 
 Crawk also ships with a file-based pipeline for batch processing.
@@ -171,7 +174,7 @@ node pipeline/run.mjs --file pipeline/inbox/your_file.txt --type job_description
 | Variable | Required | Used by |
 |---|---|---|
 | `VITE_GEMINI_API_KEY` | Yes (for real extraction) | UI + pipeline |
-| `VITE_ANTHROPIC_API_KEY` | No | Legacy/fallback read in pipeline script |
+| `VITE_ANTHROPIC_API_KEY` | No | Compatibility fallback read only by the pipeline script (UI does not use it) |
 
 ---
 
